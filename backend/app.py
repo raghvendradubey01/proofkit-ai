@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 load_dotenv(Path(__file__).with_name(".env"))
-DB_PATH=os.getenv("DATABASE_PATH",str(Path(__file__).with_name("proofkit.db")))
+DB_PATH=os.getenv("DATABASE_PATH", "/tmp/proofkit.db" if os.getenv("VERCEL") else str(Path(__file__).with_name("proofkit.db")))
 app=FastAPI(title="ProofKit AI API",version="0.1.0")
 app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_methods=["*"],allow_headers=["*"])
 def db():
